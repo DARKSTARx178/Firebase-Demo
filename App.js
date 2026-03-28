@@ -25,7 +25,6 @@ export default function App() {
     <View style={styles.container}>
       <TextInput
         style={styles.input}
-        placeholder="67"
         value={inputText}
         onChangeText={setInputText}
       />
