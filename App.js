@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { View, Text, TextInput, Button, StyleSheet, FlatList, TouchableOpacity } from 'react-native'; // Added TouchableOpacity
+import { View, Text, TextInput, Button, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { db } from './firebase/firebase';
-import { collection, onSnapshot, addDoc, updateDoc, doc } from 'firebase/firestore';
+// Added deleteDoc to the imports
+import { collection, onSnapshot, addDoc, updateDoc, doc, deleteDoc } from 'firebase/firestore';
 
 export default function App() {
   const [inputText, setInputText] = useState('');
@@ -22,11 +23,17 @@ export default function App() {
   };
 
   const handleEdit = async (id) => {
-    const docRef = doc(db, 'stuff', id); // point to the specific document
+    const docRef = doc(db, 'stuff', id);
     await updateDoc(docRef, {
-      text: inputText || "blank" 
+      text: inputText || "blank"
     });
     setInputText('');
+  };
+
+  // New delete function
+  const handleDelete = async (id) => {
+    const docRef = doc(db, 'stuff', id);
+    await deleteDoc(docRef);
   };
 
   return (
@@ -45,7 +52,9 @@ export default function App() {
         renderItem={({ item }) => (
           <View style={styles.itemRow}>
             <Text style={styles.listItem}>{item.text}</Text>
-            <Button title="Update This" onPress={() => handleEdit(item.id)} color="orange" />
+            <Button title="Update" onPress={() => handleEdit(item.id)} color="orange" />
+            {/* Added Delete Button */}
+            <Button title="Delete" onPress={() => handleDelete(item.id)} color="red" />
           </View>
         )}
       />
@@ -57,5 +66,13 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 50, backgroundColor: '#fff' },
   input: { borderWidth: 1, padding: 10, marginBottom: 10 },
   listItem: { fontSize: 18, flex: 1 },
-  itemRow: { flexDirection: 'row', alignItems: 'center', marginVertical: 5, borderBottomWidth: 1, borderBottomColor: '#eee', paddingBottom: 5 }
+  itemRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 5,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+    paddingBottom: 5,
+    gap: 5 // Added a little gap between buttons
+  }
 });
