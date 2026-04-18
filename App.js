@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { db } from './firebase/firebase';
-// Added deleteDoc to the imports
 import { collection, onSnapshot, addDoc, updateDoc, doc, deleteDoc } from 'firebase/firestore';
 
 export default function App() {
@@ -30,7 +29,6 @@ export default function App() {
     setInputText('');
   };
 
-  // New delete function
   const handleDelete = async (id) => {
     const docRef = doc(db, 'stuff', id);
     await deleteDoc(docRef);
@@ -53,7 +51,6 @@ export default function App() {
           <View style={styles.itemRow}>
             <Text style={styles.listItem}>{item.text}</Text>
             <Button title="Update" onPress={() => handleEdit(item.id)} color="orange" />
-            {/* Added Delete Button */}
             <Button title="Delete" onPress={() => handleDelete(item.id)} color="red" />
           </View>
         )}
